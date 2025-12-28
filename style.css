@@ -1,0 +1,190 @@
+
+.scene {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(#6dc0ff, #bdeaff);
+    perspective: 800px;
+}
+.layer {
+    position: absolute;
+    bottom: 0;
+    width: 300%;
+    height: 100%;
+    background-repeat: repeat-x;
+    animation: moveLayer linear infinite;
+}
+.layer-buildings {
+    background-image: url('https://i.imgur.com/9V2mMsi.png');
+    background-size: contain;
+    animation-duration: 18s;
+    opacity: 0.6;
+}
+.layer-trees-mid {
+    background-image: url('https://i.imgur.com/3yP8QXK.png');
+    background-size: contain;
+    animation-duration: 10s;
+    opacity: 0.85;
+}
+.layer-trees-front {
+    background-image: url('https://i.imgur.com/8k0QGfg.png');
+    background-size: contain;
+    animation-duration: 5s;
+    opacity: 0.9;
+}
+@keyframes moveLayer {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+
+.road {
+    position: absolute;
+    width: 900px;
+    height: 100vh;
+    background: #444;
+    border-left: 40px solid #666;
+    border-right: 40px solid #666;
+    transform: rotateX(60deg) translateZ(-120px);
+    transform-origin: bottom;
+}
+.road::before, .road::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: repeating-linear-gradient(white 0px, white 40px, transparent 40px, transparent 80px);
+    animation: moveRoad 0.4s linear infinite;
+}
+
+.road::before { left: 30%; }
+.road::after { right: 30%; }
+
+@keyframes moveRoad {
+    from { transform: translateY(0); }
+    to { transform: translateY(-80px); }
+}
+#car {
+    position: absolute;
+    bottom: 10%;
+    width: 260px;
+    z-index: 50;
+    transition: transform 0.4s ease-out;
+}
+
+body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+       
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 500px;
+            overflow: hidden;
+            background: linear-gradient(#4a90e2, #a7d7f9); 
+        }
+
+       
+        .road {
+            position: absolute;
+            width: 800px;
+            height: 100vh;
+            background: #4c4c4c; 
+            transform-style: preserve-3d;
+            transform: rotateX(60deg) translateZ(-100px);
+            border-left: 30px solid #6b6b6b;
+            border-right: 30px solid #6b6b6b;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .road::before, .road::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                #d3d3d3, 
+                #d3d3d3 40px, 
+                transparent 40px, 
+                transparent 80px
+            );
+            animation: moveRoad 0.5s linear infinite;
+        }
+
+        .road::before { left: 25%; }
+        .road::after { right: 25%; }
+        #car {
+            position: absolute;
+            bottom: 5%;
+            z-index: 10;
+            width: 150px;
+            transition: transform 0.5s ease-out;
+            transform-origin: bottom center;
+        }
+
+       
+        @keyframes moveRoad {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-80px); }
+        }
+
+        .road.fast-animation::before, .road.fast-animation::after {
+            animation-duration: 0.15s;
+        }
+
+        .road.slow-animation::before, .road.slow-animation::after {
+            animation-duration: 1s;
+        }
+        
+        .word-display-container {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .word-list {
+            transition: transform 0.3s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .word {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 5px 10px;
+        }
+
+        .word.active {
+            background-color: rgba(255, 215, 0, 0.7);
+            border-radius: 4px;
+        }
+
+        .word.correct {
+            color: #28a745;
+        }
+
+        .word.incorrect {
+            color: #dc3545;
+            text-decoration: line-through;
+        }
+
+        #typing-input.incorrect-input {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+      
+        #generate-practice-btn:not(:disabled) {
+             animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 144, 220, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(52, 144, 220, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 144, 220, 0); }
+        }
+    
